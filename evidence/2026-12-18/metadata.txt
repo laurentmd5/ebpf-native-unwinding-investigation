@@ -1,0 +1,8 @@
+onnxruntime_version=1.32.0
+so_basename=onnxruntime_pybind11_state.cpython-311-x86_64-linux-gnu.so
+so_bytes=36611432
+so_sha256=f31fb5f25aea85032805e0722c07a41443a23c8b612c7238dbea3cf67e9042ba
+gnu_build_id=eaa6189d5b71bd0dc3c7c8cbbf2b50691a31c4f6
+otel_image_digest=ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-ebpf-profiler@sha256:03ac5a8e7efb99236b110e52327d5c3c43b789f3e67d7505fb7c0c68f15bc7d1
+otel_ebpf_profiler_mod=go.opentelemetry.io/ebpf-profiler v0.0.202649
+pyroscope_image_digest=grafana/pyroscope@sha256:ffa320ec820b7d0b3c4f043d50c322172a7efad3c66a2eb3e2b3d18b9f58ecbd

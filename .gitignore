@@ -1,0 +1,12 @@
+# Third-party binaries & large dumps (never commit)
+*.so
+*.so.*
+*.pprof
+*.pprof.gz
+*pprof*.json
+onnx_frames.txt
+*.asm
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
