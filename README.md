@@ -97,14 +97,14 @@ ebpf-native-unwinding-investigation/
 ## Upstream References
 
 * OpenTelemetry eBPF Profiler (`v0.0.202649`):
-  * `processmanager/execinfomanager/manager.go` (`L439–500`)
-  * `support/ebpf/native_stack_trace.h` (`L120–163`)
-  * `support/ebpf/native_stack_trace.ebpf.c` (`L175–191`)
-  * `nativeunwind/stackdeltatypes/stackdeltatypes.go` (`L16–18`)
+  * [`processmanager/execinfomanager/manager.go#L439-L499`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/processmanager/execinfomanager/manager.go#L439-L499) (`FallbackInfo` propagation & `UnwindInfoInvalid` gap synthesis)
+  * [`support/ebpf/native_stack_trace.h#L120-L163`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/support/ebpf/native_stack_trace.h#L120-L163) (`get_stack_delta` & `STACK_DELTA_INVALID`)
+  * [`support/ebpf/native_stack_trace.ebpf.c#L175-L191`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/support/ebpf/native_stack_trace.ebpf.c#L175-L191) (native unwind loop)
+  * [`nativeunwind/stackdeltatypes/stackdeltatypes.go#L16-L25`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/nativeunwind/stackdeltatypes/stackdeltatypes.go#L16-L25) (`MinimumGap = 15` & `UnwindInfoInvalid`)
 * ONNX Runtime (`v1.32.0`):
-  * `onnxruntime/core/mlas/lib/x86_64/asmmacro.h` (`L35–47`, `L65–73`)
-  * `onnxruntime/core/mlas/lib/x86_64/SconvKernelFma3.S` (`L64–98`, `L242–245`)
-  * `onnxruntime/core/mlas/lib/x86_64/SconvKernelCommon.h` (`L32–51`, `L347–421`)
+  * [`onnxruntime/core/mlas/lib/x86_64/asmmacro.h#L35-L73`](https://github.com/microsoft/onnxruntime/blob/v1.32.0/onnxruntime/core/mlas/lib/x86_64/asmmacro.h#L35-L73) (`FUNCTION_ENTRY` & `add_immed`)
+  * [`onnxruntime/core/mlas/lib/x86_64/SconvKernelFma3.S#L64-L98`](https://github.com/microsoft/onnxruntime/blob/v1.32.0/onnxruntime/core/mlas/lib/x86_64/SconvKernelFma3.S#L64-L98) & [`#L242-L245`](https://github.com/microsoft/onnxruntime/blob/v1.32.0/onnxruntime/core/mlas/lib/x86_64/SconvKernelFma3.S#L242-L245) (`ComputeBlock` & kernel instantiations)
+  * [`onnxruntime/core/mlas/lib/x86_64/SconvKernelCommon.h#L32-L51`](https://github.com/microsoft/onnxruntime/blob/v1.32.0/onnxruntime/core/mlas/lib/x86_64/SconvKernelCommon.h#L32-L51) & [`#L347-L421`](https://github.com/microsoft/onnxruntime/blob/v1.32.0/onnxruntime/core/mlas/lib/x86_64/SconvKernelCommon.h#L347-L421) (stack offsets, prologue, `BiasFilter`, epilogue & helpers)
 
 ## License
 

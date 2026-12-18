@@ -1,6 +1,6 @@
 # GitHub Issue Draft — `microsoft/onnxruntime`
 
-> **Title**: `[MLAS][Linux x86_64] Missing .cfi_* directives in onnxruntime/core/mlas/lib/x86_64/ assembly kernels prevents .eh_frame-based stack unwinding`
+> **Title**: `[MLAS][Linux x86_64] Missing .cfi_* directives in onnxruntime/core/mlas/lib/x86_64/ assembly kernels prevent .eh_frame-based stack unwinding`
 
 ---
 
@@ -27,7 +27,7 @@ For the identified kernels that repurpose `rbp` as a general-purpose register (e
 
 ### Real-World Profiling Impact
 On a CPU inference workload (InsightFace `SCRFD` + `ArcFace`, 120 s @ 1 req/s, profiled with OpenTelemetry eBPF Profiler `v0.167.0` / `go.opentelemetry.io/ebpf-profiler v0.0.202649`):
-* **318 / 318** ONNX samples (`46.300 s`, `80.9%` of the `57.25 s` raw `pprof` CPU) landed inside `[0x19027fc, 0x193d4f0)` and were truncated to **`stack_depth = 1`**. Of this uncovered weight, `89.2%` (`41.300 s`, `258` samples) structurally match `MlasConvNchwcFloatKernelFma3` (`0x191eff0..0x1920480`) and its 4 `Single` helpers (`0x1920481..0x1920900`). The identification is based on instruction patterns, function prologue/epilogue structure and correspondence with the `v1.32.0` source macros; the stripped binary does not provide internal function symbols to establish symbol-level identity.
+* **318 / 318** ONNX samples (`46.300 s`, `80.9%` of the `57.25 s` raw `pprof` CPU) landed inside `[0x19027fc, 0x193d4f0)` and were observed with **`stack_depth = 1`**. Of this uncovered weight, `89.2%` (`41.300 s`, `258` samples) structurally match `MlasConvNchwcFloatKernelFma3` (`0x191eff0..0x1920480`) and its 4 `Single` helpers (`0x1920481..0x1920900`). The identification is based on instruction patterns, function prologue/epilogue structure and correspondence with the `v1.32.0` source macros; the stripped binary does not provide internal function symbols to establish symbol-level identity.
 * **33 / 33** ONNX samples (`2.700 s`) whose leaf PC was covered by an FDE (e.g. `0x0917aa4` in `0x917a20..0x917ab3`) unwound cleanly to **`stack_depth = 35..43`** up to Python `Session.run`.
 
 ### Suggested Improvement

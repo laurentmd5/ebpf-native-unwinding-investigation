@@ -151,7 +151,7 @@ Cross-referencing all **351 samples** whose leaf PC belongs to `onnxruntime_pybi
 
 ### 6.5 Epistemological Separation of Evidence
 
-* **Proven on `S2_run1`**: (1) `SelectMergeProfile` contains `57.25 s` (`92.6%` of cgroup CPU) vs `9.90 s` in `SelectMergeStacktraces`; (2) `318 / 318` `UNNAMED` ONNX samples (`46.300 s`) fall outside FDE coverage and have `depth = 1`, while `33 / 33` `NAMED` samples (`2.700 s`) are FDE-covered and have `depth = 35..43`; (3) `89.2%` of the unwound-truncated weight is concentrated in `MlasConvNchwcFloatKernelFma3` and its helpers.
+* **Proven on `S2_run1`**: (1) `SelectMergeProfile` contains `57.25 s` (`92.6%` of cgroup CPU) vs `9.90 s` in `SelectMergeStacktraces`; (2) `318 / 318` `UNNAMED` ONNX samples (`46.300 s`) fall outside FDE coverage and have `depth = 1`, while `33 / 33` `NAMED` samples (`2.700 s`) are FDE-covered and have `depth = 35..43`; (3) `89.2%` of the depth-1 uncovered weight is concentrated in `MlasConvNchwcFloatKernelFma3` and its helpers.
 * **Strongly supported by exact source code (`v0.0.202649` & `v1.32.0`)**: `elfunwindinfo.Extract()` yields no `BasicBlock` in this gap, `loadDeltas()` inserts `STACK_DELTA_INVALID` and propagates it via `FallbackInfo`, and `get_stack_delta()` terminates unwinding on `STACK_DELTA_INVALID`.
 * **Not yet directly proven at runtime**: (1) direct inspection of live kernel BPF maps during execution; (2) per-sample attribution of the `318` samples to the `+1,390` host-wide `bpf_native_errors_stack_delta_invalid` counter increments; (3) generalization to other ONNX Runtime versions or architectures.
 
