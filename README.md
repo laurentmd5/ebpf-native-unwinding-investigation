@@ -4,6 +4,10 @@
 
 This repository documents a controlled profiling study on a 1 vCPU Linux x86_64 Python + ONNX Runtime inference container, followed by a binary-level ELF/DWARF/assembly root-cause investigation explaining why a Pyroscope flamegraph (`SelectMergeStacktraces`) displayed only `16.0%`–`16.8%` of container cgroup CPU while the raw `pprof` (`SelectMergeProfile`) retained `92.6%`.
 
+### Upstream References Filed
+* **ONNX Runtime** (missing `.cfi_*` directives in MLAS x86_64 assembly): [microsoft/onnxruntime#34707](https://github.com/microsoft/onnxruntime/issues/34707)
+* **OpenTelemetry eBPF Profiler** (diagnostic visibility for large `.eh_frame` gaps): [open-telemetry/opentelemetry-ebpf-profiler#2256](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/issues/2256)
+
 ---
 
 ## Key Findings (`S2_run1`, 120 s Sustained Load)
@@ -97,7 +101,8 @@ ebpf-native-unwinding-investigation/
 ## Upstream References
 
 * OpenTelemetry eBPF Profiler (`v0.0.202649`):
-  * [`processmanager/execinfomanager/manager.go#L439-L499`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/processmanager/execinfomanager/manager.go#L439-L499) (`FallbackInfo` propagation & `UnwindInfoInvalid` gap synthesis)
+  * [`processmanager/execinfomanager/manager.go#L439-L453`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/processmanager/execinfomanager/manager.go#L439-L453) (`FallbackInfo` propagation across delta-free pages & `fallbackInfo = info`)
+  * [`processmanager/execinfomanager/manager.go#L495-L499`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/processmanager/execinfomanager/manager.go#L495-L499) (`UnwindInfoInvalid` synthesis on gaps > `MinimumGap`)
   * [`support/ebpf/native_stack_trace.h#L120-L163`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/support/ebpf/native_stack_trace.h#L120-L163) (`get_stack_delta` & `STACK_DELTA_INVALID`)
   * [`support/ebpf/native_stack_trace.ebpf.c#L175-L191`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/support/ebpf/native_stack_trace.ebpf.c#L175-L191) (native unwind loop)
   * [`nativeunwind/stackdeltatypes/stackdeltatypes.go#L16-L25`](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/blob/v0.0.202649/nativeunwind/stackdeltatypes/stackdeltatypes.go#L16-L25) (`MinimumGap = 15` & `UnwindInfoInvalid`)
