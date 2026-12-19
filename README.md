@@ -5,7 +5,7 @@
 This repository documents a controlled profiling study on a 1 vCPU Linux x86_64 Python + ONNX Runtime inference container, followed by a binary-level ELF/DWARF/assembly root-cause investigation explaining why a Pyroscope flamegraph (`SelectMergeStacktraces`) displayed only `16.0%`–`16.8%` of container cgroup CPU while the raw `pprof` (`SelectMergeProfile`) retained `92.6%`.
 
 ### Upstream References Filed
-* **ONNX Runtime** (missing `.cfi_*` directives in MLAS x86_64 assembly): [microsoft/onnxruntime#34707](https://github.com/microsoft/onnxruntime/issues/34707)
+* **ONNX Runtime** (missing `.cfi_*` directives in MLAS x86_64 assembly): [microsoft/onnxruntime#34707](https://github.com/microsoft/onnxruntime/issues/34707) · Draft PR (`Sconv` x86_64 CFI): [microsoft/onnxruntime#34708](https://github.com/microsoft/onnxruntime/pull/34708)
 * **OpenTelemetry eBPF Profiler** (diagnostic visibility for large `.eh_frame` gaps): [open-telemetry/opentelemetry-ebpf-profiler#2256](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/issues/2256)
 
 ---
